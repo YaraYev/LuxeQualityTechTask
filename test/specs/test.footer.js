@@ -15,7 +15,7 @@ describe('Footer', () => {
 
   it('[ID 7] Footer links', async () => {
     const links = [
-      { action: () => InventoryPage.footer.clickTwitter(), expectedUrl: 'https://x.com/saucelabs', label: 'Twitter' },
+      { action: () => InventoryPage.footer.clickX(), expectedUrl: 'https://x.com/saucelabs', label: 'X' },
       { action: () => InventoryPage.footer.clickFacebook(), expectedUrl: 'https://www.facebook.com/saucelabs', label: 'Facebook' },
       { action: () => InventoryPage.footer.clickLinkedin(), expectedUrl: 'https://www.linkedin.com/company/sauce-labs/', label: 'LinkedIn' },
     ];
