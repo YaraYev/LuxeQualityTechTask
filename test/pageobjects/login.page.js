@@ -8,18 +8,15 @@ class LoginPage extends Page {
     /**
      * define selectors using getter methods
      */
-    // get inputUsername () {
-    //     return $('#username');
-    // }
-    get inputUsername () { return $('#user-name');}
-    get inputPassword () { return $('#password');}
+    get inputUsername() { return $('#user-name'); }
+    get inputPassword() { return $('#password'); }
 
     // get btnSubmit () {
     //     return $('button[type="submit"]');
     // }
-    get btnLogin () {return $('#login-button');}
+    get btnLogin() { return $('#login-button'); }
 
-    get usernameErrorIcon() { return $('#user-name + .error_icon'); } 
+    get usernameErrorIcon() { return $('#user-name + .error_icon'); }
     get passwordErrorIcon() { return $('#password + .error_icon'); }
     get errorMessage() { return $('[data-test="error"]'); }
 
@@ -27,27 +24,27 @@ class LoginPage extends Page {
      * a method to encapsule automation code to interact with the page
      * e.g. to login using username and password
      */
-    async login (username, password) {
+    async login(username, password) {
         await this.inputUsername.setValue(username);
         await this.inputPassword.setValue(password);
         await this.btnLogin.click();
     }
 
-    async setUserName(name){
+    async setUserName(name) {
         this.inputUsername.setValue(name)
     }
 
-    async setPwd(pwd){
+    async setPwd(pwd) {
         this.inputPassword.setValue(pwd)
     }
 
-    async clickLogin (){
+    async clickLogin() {
         this.btnLogin.click()
     }
 
     async expectBorderToBeRed(element) {
-       const border = await element.getCSSProperty('border-bottom-color');
-       await expect(border.parsed.hex).toBe('#e2231a', {message: `Expected ${await element.selector} border to be red (#e2231a)` });
+        const border = await element.getCSSProperty('border-bottom-color');
+        await expect(border.parsed.hex).toBe('#e2231a', { message: `Expected ${await element.selector} border to be red (#e2231a)` });
     }
 
     /**
@@ -56,7 +53,7 @@ class LoginPage extends Page {
     // open () {
     //     return super.open('login');
     // }
-    open () {
+    open() {
         return super.open('');
     }
 }

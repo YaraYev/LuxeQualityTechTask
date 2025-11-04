@@ -124,7 +124,17 @@ export const config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec'],
+    reporters: [
+        'spec',
+        [
+            'allure',
+            {
+                outputDir: 'allure-results',
+                disableWebdriverStepsReporting: true,
+                disableWebdriverScreenshotsReporting: false
+            }
+        ]
+    ],
 
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
@@ -227,8 +237,15 @@ export const config = {
      * @param {boolean} result.passed    true if test has passed, otherwise false
      * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
      */
-    // afterTest: function(test, context, { error, result, duration, passed, retries }) {
-    // },
+    afterTest: async function (test, context, { passed }) {
+        if (!passed) {
+            try {
+                await browser.takeScreenshot()
+            } catch (e) {
+                // ignore screenshot errors
+            }
+        }
+    },
 
 
     /**
@@ -271,8 +288,38 @@ export const config = {
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {<Object>} results object containing test results
      */
-    // onComplete: function(exitCode, config, capabilities, results) {
-    // },
+    onComplete: async function(exitCode, config, capabilities, results) {
+        // Auto-generate Allure report after the run and open it locally
+        try {
+            const { default: allure } = await import('allure-commandline')
+            const generation = allure(['generate', 'allure-results', '--clean', '-o', 'allure-report'])
+            await new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => reject(new Error('Allure report generation timed out')), 120000)
+                generation.on('exit', (code) => {
+                    clearTimeout(timeout)
+                    if (code !== 0) return reject(new Error('Could not generate Allure report'))
+                    console.log('Allure report successfully generated at ./allure-report')
+                    resolve()
+                })
+            })
+
+            // Open in browser automatically if not in CI and not explicitly disabled
+            if (!process.env.CI && !process.env.NO_OPEN_ALLURE) {
+                try {
+                    const openProc = allure(['open', 'allure-report'])
+                    // Detach so WDIO can exit while the report server stays up
+                    if (openProc && typeof openProc.unref === 'function') {
+                        openProc.unref()
+                    }
+                    console.log('Opening Allure report in your default browser...')
+                } catch (openErr) {
+                    console.warn('Allure auto-open failed:', openErr?.message || openErr)
+                }
+            }
+        } catch (err) {
+            console.warn('Allure auto-generation failed:', err?.message || err)
+        }
+    },
     /**
     * Gets executed when a refresh happens.
     * @param {string} oldSessionId session ID of the old session
