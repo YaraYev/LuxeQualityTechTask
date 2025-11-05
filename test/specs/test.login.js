@@ -23,7 +23,7 @@ describe('Login', () => {
   describe('Login scenarios', () => {
 
     beforeEach(async () => {
-      await LoginPage.open(); // PRECONDITION
+      await LoginPage.open();
     });
 
     it('[ID 1] Valid login', async () => {
@@ -41,7 +41,6 @@ describe('Login', () => {
 
       await expect(InventoryPage.cartLink).toBeDisplayed({ message: 'Cart icon should be visible after login', });
 
-      // (необов’язково) Додаткові позитивні перевірки:
       // await expect(browser).toHaveUrlContaining('inventory', { message: 'URL should contain /inventory' });
       // await expect(InventoryPage.items).not.toBeElementsArrayOfSize(0, { message: 'Inventory list should not be empty' });
     });
