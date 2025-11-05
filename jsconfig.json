@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "checkJs": false,
+        "module": "esnext",
+        "target": "es2022",
+        "moduleResolution": "bundler",
+        "types": [
+            "@wdio/globals/types",
+            "@wdio/mocha-framework",
+            "expect-webdriverio"
+        ]
+    },
+    "include": [
+        "test/**/*.js",
+        "wdio.conf.js"
+    ]
+}

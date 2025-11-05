@@ -1,47 +1,47 @@
 import { expect } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.page.js'
 import InventoryPage from '../pageobjects/inventory.page.js'
-import CartPage  from '../pageobjects/cart.page.js';
+import CartPage from '../pageobjects/cart.page.js';
 
 
 describe('Cart', () => {
-  const userName = 'standard_user';
-  const password = 'secret_sauce';
-  const inventoryTitle = 'Products';
-  const cartTitle = 'Your Cart'
-  const productName = 'Sauce Labs Backpack';
+   const userName = 'standard_user';
+   const password = 'secret_sauce';
+   const inventoryTitle = 'Products';
+   const cartTitle = 'Your Cart'
+   const productName = 'Sauce Labs Backpack';
 
- beforeEach(async () => {
- await LoginPage.open(); 
- await LoginPage.login(userName, password)
- await expect(InventoryPage.title).toBeDisplayed({ message: 'User should be redirected to Products page',});
- });
+   beforeEach(async () => {
+      await LoginPage.open();
+      await LoginPage.login(userName, password)
+      await expect(InventoryPage.title).toBeDisplayed({ message: 'User should be redirected to Products page', });
+   });
 
- it('[ID 5] Saving the card after logout', async () => {
+   it('[ID 5] Saving the card after logout', async () => {
 
-    await InventoryPage.addProductToCartByName(productName);
-    await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should be 1 after adding product'});
+      await InventoryPage.addProductToCartByName(productName);
+      await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should be 1 after adding product' });
 
-    await InventoryPage.sidebar.open();
+      await InventoryPage.sidebar.open();
 
-    await expect(InventoryPage.sidebar.allItemsLink).toBeDisplayed({ message: 'All Items should be visible' });
-    await expect(InventoryPage.sidebar.aboutLink).toBeDisplayed({ message: 'About should be visible' });
-    await expect(InventoryPage.sidebar.logoutLink).toBeDisplayed({ message: 'Logout should be visible' });
-    await expect(InventoryPage.sidebar.resetStateLink).toBeDisplayed({ message: 'Reset App State should be visible' });
-    
-    await InventoryPage.sidebar.clickLogout();
-    
-    await expect(LoginPage.btnLogin).toBeDisplayed({ message: 'Should be redirected to Login page'});
-    await expect(LoginPage.inputUsername).toHaveValue('');
-    await expect(LoginPage.inputPassword).toHaveValue('');
+      await expect(InventoryPage.sidebar.allItemsLink).toBeDisplayed({ message: 'All Items should be visible' });
+      await expect(InventoryPage.sidebar.aboutLink).toBeDisplayed({ message: 'About should be visible' });
+      await expect(InventoryPage.sidebar.logoutLink).toBeDisplayed({ message: 'Logout should be visible' });
+      await expect(InventoryPage.sidebar.resetStateLink).toBeDisplayed({ message: 'Reset App State should be visible' });
 
-    await LoginPage.login(userName, password)
-    await expect(InventoryPage.title).toHaveText(inventoryTitle);
-    await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should persist after re-login'});
+      await InventoryPage.sidebar.clickLogout();
 
-    await InventoryPage.openCart();
-    await expect(CartPage.title).toHaveText(cartTitle)
-    await expect(CartPage.productName).toHaveText(productName)
+      await expect(LoginPage.btnLogin).toBeDisplayed({ message: 'Should be redirected to Login page' });
+      await expect(LoginPage.inputUsername).toHaveValue('');
+      await expect(LoginPage.inputPassword).toHaveValue('');
+
+      await LoginPage.login(userName, password)
+      await expect(InventoryPage.title).toHaveText(inventoryTitle);
+      await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should remain after re-login' });
+
+      await InventoryPage.openCart();
+      await expect(CartPage.title).toHaveText(cartTitle)
+      await expect(CartPage.productName).toHaveText(productName)
 
    });
 });

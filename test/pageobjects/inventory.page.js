@@ -13,7 +13,7 @@ class InventoryPage extends Page {
 
     get title() { return $('[data-test="title"]') }
     get cartLink() { return $('a[data-test="shopping-cart-link"]') }
-    get cartBadge() { return $('[data-test="shopping-cart-badge"]') }
+    get cartBadge() { return $('span[data-test="shopping-cart-badge"]') }
 
 
     async addProductToCartByName(name) {
