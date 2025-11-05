@@ -8,17 +8,13 @@ class LoginPage extends Page {
     /**
      * define selectors using getter methods
      */
-    get inputUsername() { return $('#user-name'); }
-    get inputPassword() { return $('#password'); }
+    get inputUsername() { return $('input[data-test="username"]') }
+    get inputPassword() { return $('input[data-test="password"]') }
+    get btnLogin() { return $('[data-test="login-button"]') }
 
-    // get btnSubmit () {
-    //     return $('button[type="submit"]');
-    // }
-    get btnLogin() { return $('#login-button'); }
-
-    get usernameErrorIcon() { return $('#user-name + .error_icon'); }
-    get passwordErrorIcon() { return $('#password + .error_icon'); }
-    get errorMessage() { return $('[data-test="error"]'); }
+    get usernameErrorIcon() { return $('#user-name + .error_icon') }
+    get passwordErrorIcon() { return $('#password + .error_icon') }
+    get errorMessage() { return $('[data-test="error"]') }
 
     /**
      * a method to encapsule automation code to interact with the page
@@ -50,9 +46,6 @@ class LoginPage extends Page {
     /**
      * overwrite specific options to adapt it to page object
      */
-    // open () {
-    //     return super.open('login');
-    // }
     open() {
         return super.open('');
     }

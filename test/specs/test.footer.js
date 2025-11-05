@@ -5,11 +5,12 @@ import InventoryPage from '../pageobjects/inventory.page.js';
 describe('Footer', () => {
   const userName = 'standard_user';
   const password = 'secret_sauce';
+  const inventoryTitle = 'Products';
 
   beforeEach(async () => {
     await LoginPage.open();
     await LoginPage.login(userName, password)
-    await expect(InventoryPage.title).toBeDisplayed({ message: 'User should be redirected to Products page' })////
+    await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' })
     await InventoryPage.footer.root.scrollIntoView()
   });
 

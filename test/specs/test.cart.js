@@ -13,11 +13,10 @@ describe('Cart', () => {
    beforeEach(async () => {
       await LoginPage.open();
       await LoginPage.login(userName, password)
-      await expect(InventoryPage.title).toBeDisplayed({ message: 'User should be redirected to Products page', });
+      await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
    });
 
    it('[ID 5] Saving the card after logout', async () => {
-
       await InventoryPage.addProductToCartByName(productName);
       await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should be 1 after adding product' });
 
@@ -31,16 +30,16 @@ describe('Cart', () => {
       await InventoryPage.sidebar.clickLogout();
 
       await expect(LoginPage.btnLogin).toBeDisplayed({ message: 'Should be redirected to Login page' });
-      await expect(LoginPage.inputUsername).toHaveValue('');
-      await expect(LoginPage.inputPassword).toHaveValue('');
+      await expect(LoginPage.inputUsername).toHaveValue('', { message: 'Username field is empty' });
+      await expect(LoginPage.inputPassword).toHaveValue('', { message: 'Password field is empty' });
 
       await LoginPage.login(userName, password)
-      await expect(InventoryPage.title).toHaveText(inventoryTitle);
+      await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
       await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should remain after re-login' });
 
       await InventoryPage.openCart();
-      await expect(CartPage.title).toHaveText(cartTitle)
-      await expect(CartPage.productName).toHaveText(productName)
+      await expect(CartPage.title).toHaveText(cartTitle, { message: 'User should be redirected to Your Cart page' })
+      await expect(CartPage.productName).toHaveText(productName, { message: 'Added previously product should be displayed' })
 
    });
 });

@@ -11,7 +11,7 @@ class InventoryPage extends Page {
         this.footer = new FooterComponent();
     }
 
-    get title() { return $('[data-test="title"]') }
+    get title() { return $('span[data-test="title"]') }
     get cartLink() { return $('a[data-test="shopping-cart-link"]') }
     get cartBadge() { return $('span[data-test="shopping-cart-badge"]') }
     get sortSelect() { return $('select[data-test="product-sort-container"]') }

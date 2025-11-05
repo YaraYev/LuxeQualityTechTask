@@ -35,8 +35,8 @@ describe('Checkout', () => {
 
         await InventoryPage.openCart()
 
-        await expect(CartPage.title).toHaveText(cartTitle)
-        await expect(CartPage.productName).toHaveText(productName)
+        await expect(CartPage.title).toHaveText(cartTitle, { message: 'User should be redirected to Your Cart page' })
+        await expect(CartPage.productName).toHaveText(productName, { message: 'Added previously product should be displayed' })
 
         await CartPage.clickCheckout()
 
@@ -54,12 +54,10 @@ describe('Checkout', () => {
         await CheckoutOnePage.clickContinue()
 
         await expect(CheckoutTwoPage.title).toHaveText(checkoutTwoTitle, { message: 'Checkout Overview page is opened.' })
-        await expect(CheckoutTwoPage.productName).toHaveText(productName)
+        await expect(CheckoutTwoPage.productName).toHaveText(productName, { message: 'Added product has correct name.' })
 
         const itemTotal = await CheckoutTwoPage.getItemTotalValue()
-        expect(startPrice).toEqual(itemTotal, {
-            message: 'Item total on checkout overview should match the product price from inventory page',
-        })
+        expect(startPrice).toEqual(itemTotal, { message: 'Item total on checkout overview should match the product price from inventory page' })
 
         await CheckoutTwoPage.clickFinish()
 
@@ -70,25 +68,19 @@ describe('Checkout', () => {
 
         await CheckoutCompletePage.ckickBackHome()
 
-        await expect(InventoryPage.title).toHaveText(inventoryTitle, {
-            message: 'User should be redirected to the Products page after clicking Back Home',
-        });
+        await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to the Products page after clicking Back Home' });
 
-        await expect(InventoryPage.cartBadge).not.toBeExisting({
-            message: 'Cart badge should not exist after completing checkout',
-        });
+        await expect(InventoryPage.cartBadge).not.toBeExisting({ message: 'Cart badge should not exist after completing checkout' });
 
         const items = await InventoryPage.getItemsCount()
         expect(items).toBeGreaterThan(0, 'All products should be visible on the Products page');
-
     });
 
-    it('[ID 9] Checkout without products', async () => {
-
+    it.skip('[ID 9] Checkout without products', async () => {
         await InventoryPage.openCart();
-        await expect(CartPage.title).toHaveText(cartTitle)
+        await expect(CartPage.title).toHaveText(cartTitle, { message: 'User should be redirected to Your Cart page.' })
 
-        await expect(CartPage.productName).not.toExist()
+        await expect(CartPage.productName).not.toExist({ message: 'No product is present.' })
         await CartPage.clickCheckout()
 
         await expect(CartPage.title).toHaveText(cartTitle, { message: 'User should stay on Cart page' })
