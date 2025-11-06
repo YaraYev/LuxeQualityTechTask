@@ -6,10 +6,9 @@ import CheckoutOnePage from '../pageobjects/checkoutOne.page.js';
 import CheckoutTwoPage from '../pageobjects/checkoutTwo.page.js';
 import CheckoutCompletePage from '../pageobjects/checkoutComplete.page.js';
 import { faker } from '@faker-js/faker';
+import { loginAsStandardUser } from '../utils/utils.js';
 
 describe('Checkout', () => {
-    const userName = 'standard_user';
-    const password = 'secret_sauce';
     const inventoryTitle = 'Products';
     const cartTitle = 'Your Cart';
     const checkoutOneTitle = 'Checkout: Your Information';
@@ -21,8 +20,7 @@ describe('Checkout', () => {
     const code = faker.location.zipCode();
 
     beforeEach(async () => {
-        await LoginPage.open();
-        await LoginPage.login(userName, password);
+        await loginAsStandardUser();
         await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
     });
 

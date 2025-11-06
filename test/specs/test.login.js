@@ -2,10 +2,10 @@ import { expect } from '@wdio/globals';
 import LoginPage from '../pageobjects/login.page.js';
 import InventoryPage from '../pageobjects/inventory.page.js';
 import { faker } from '@faker-js/faker';
+import { loginAsStandardUser } from '../utils/utils.js';
+import { USERS } from '../data/users.js';
 
 describe('Login', () => {
-  const userName = 'standard_user';
-  const password = 'secret_sauce';
   const inventoryTitle = 'Products';
   const invalidPwd = faker.internet.password({ length: 7 });
   const invalidUser = faker.internet.username();
@@ -18,11 +18,11 @@ describe('Login', () => {
     });
 
     it('[ID 1] Valid login', async () => {
-      await LoginPage.setUserName(userName);
-      await expect(LoginPage.inputUsername).toHaveValue(userName, { message: 'Username should be entered correctly' });
+      await LoginPage.setUserName(USERS.standard.username);
+      await expect(LoginPage.inputUsername).toHaveValue(USERS.standard.username, { message: 'Username should be entered correctly' });
 
-      await LoginPage.setPwd(password);
-      await expect(LoginPage.inputPassword).toHaveValue(password, { message: 'Password should be entered correctly' });
+      await LoginPage.setPwd(USERS.standard.password);
+      await expect(LoginPage.inputPassword).toHaveValue(USERS.standard.password, { message: 'Password should be entered correctly' });
       await expect(LoginPage.inputPassword).toHaveAttribute('type', 'password', { message: 'Password should be represented as dots' });
 
       await LoginPage.clickLogin();
@@ -37,8 +37,8 @@ describe('Login', () => {
     });
 
     it('[ID 2] Login with invalid password', async () => {
-      await LoginPage.setUserName(userName);
-      await expect(LoginPage.inputUsername).toHaveValue(userName, { message: 'Username should be entered correctly', });
+      await LoginPage.setUserName(USERS.standard.username);
+      await expect(LoginPage.inputUsername).toHaveValue(USERS.standard.username, { message: 'Username should be entered correctly', });
 
       await LoginPage.setPwd(invalidPwd);
       await expect(LoginPage.inputPassword).toHaveValue(invalidPwd, { message: 'Password should be entered correctly', });
@@ -59,8 +59,8 @@ describe('Login', () => {
       await LoginPage.setUserName(invalidUser);
       await expect(LoginPage.inputUsername).toHaveValue(invalidUser, { message: 'Username should be entered correctly', });
 
-      await LoginPage.setPwd(invalidPwd);
-      await expect(LoginPage.inputPassword).toHaveValue(invalidPwd, { message: 'Password should be entered correctly', });
+      await LoginPage.setPwd(USERS.standard.password);
+      await expect(LoginPage.inputPassword).toHaveValue(USERS.standard.password, { message: 'Password should be entered correctly', });
       await expect(LoginPage.inputPassword).toHaveAttribute('type', 'password', { message: 'Password should be represented as dots', });
 
       await LoginPage.clickLogin();
@@ -77,8 +77,7 @@ describe('Login', () => {
 
   describe('Logout scenario', () => {
     beforeEach(async () => {
-      await LoginPage.open();
-      await LoginPage.login(userName, password);
+      await loginAsStandardUser();
       await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
     });
 

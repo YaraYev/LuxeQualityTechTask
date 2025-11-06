@@ -2,17 +2,17 @@ import { expect } from '@wdio/globals';
 import LoginPage from '../pageobjects/login.page.js';
 import InventoryPage from '../pageobjects/inventory.page.js';
 import CartPage from '../pageobjects/cart.page.js';
+import { loginAsStandardUser } from '../utils/utils.js';
+import { USERS } from '../data/users.js';
+
 
 describe('Cart', () => {
-   const userName = 'standard_user';
-   const password = 'secret_sauce';
    const inventoryTitle = 'Products';
    const cartTitle = 'Your Cart';
    const productName = 'Sauce Labs Backpack';
 
    beforeEach(async () => {
-      await LoginPage.open();
-      await LoginPage.login(userName, password);
+      await loginAsStandardUser();
       await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
    });
 
@@ -33,7 +33,7 @@ describe('Cart', () => {
       await expect(LoginPage.inputUsername).toHaveValue('', { message: 'Username field is empty' });
       await expect(LoginPage.inputPassword).toHaveValue('', { message: 'Password field is empty' });
 
-      await LoginPage.login(userName, password);
+      await LoginPage.login(USERS.standard.username, USERS.standard.password);
       await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
       await expect(InventoryPage.cartBadge).toHaveText('1', { message: 'Cart badge should remain after re-login' });
 

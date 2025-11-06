@@ -43,7 +43,7 @@ export const config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 10,
+    maxInstances: 2,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
@@ -241,7 +241,7 @@ export const config = {
     afterTest: async function (test, context, { passed }) {
         if (!passed) {
             try {
-                await browser.takeScreenshot()
+                await browser.takeScreenshot();
             } catch (e) {
                 // ignore screenshot errors
             }
@@ -292,33 +292,33 @@ export const config = {
     onComplete: async function (exitCode, config, capabilities, results) {
         // Auto-generate Allure report after the run and open it locally
         try {
-            const { default: allure } = await import('allure-commandline')
-            const generation = allure(['generate', 'allure-results', '--clean', '-o', 'allure-report'])
+            const { default: allure } = await import('allure-commandline');
+            const generation = allure(['generate', 'allure-results', '--clean', '-o', 'allure-report']);
             await new Promise((resolve, reject) => {
-                const timeout = setTimeout(() => reject(new Error('Allure report generation timed out')), 120000)
+                const timeout = setTimeout(() => reject(new Error('Allure report generation timed out')), 120000);
                 generation.on('exit', (code) => {
-                    clearTimeout(timeout)
-                    if (code !== 0) return reject(new Error('Could not generate Allure report'))
-                    console.log('Allure report successfully generated at ./allure-report')
-                    resolve()
-                })
-            })
+                    clearTimeout(timeout);
+                    if (code !== 0) return reject(new Error('Could not generate Allure report'));
+                    console.log('Allure report successfully generated at ./allure-report');
+                    resolve();
+                });
+            });
 
             // Open in browser automatically if not in CI and not explicitly disabled
             if (!process.env.CI && !process.env.NO_OPEN_ALLURE) {
                 try {
-                    const openProc = allure(['open', 'allure-report'])
+                    const openProc = allure(['open', 'allure-report']);
                     // Detach so WDIO can exit while the report server stays up
                     if (openProc && typeof openProc.unref === 'function') {
-                        openProc.unref()
+                        openProc.unref();
                     }
-                    console.log('Opening Allure report in your default browser...')
+                    console.log('Opening Allure report in your default browser...');
                 } catch (openErr) {
-                    console.warn('Allure auto-open failed:', openErr?.message || openErr)
+                    console.warn('Allure auto-open failed:', openErr?.message || openErr);
                 }
             }
         } catch (err) {
-            console.warn('Allure auto-generation failed:', err?.message || err)
+            console.warn('Allure auto-generation failed:', err?.message || err);
         }
     },
     /**
@@ -340,4 +340,4 @@ export const config = {
     */
     // afterAssertion: function(params) {
     // }
-}
+};
