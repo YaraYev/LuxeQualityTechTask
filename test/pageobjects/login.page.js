@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $ } from '@wdio/globals';
 import Page from './page.js';
 
 /**
@@ -8,13 +8,13 @@ class LoginPage extends Page {
     /**
      * define selectors using getter methods
      */
-    get inputUsername() { return $('input[data-test="username"]') }
-    get inputPassword() { return $('input[data-test="password"]') }
-    get btnLogin() { return $('[data-test="login-button"]') }
+    get inputUsername() { return $('input[data-test="username"]'); }
+    get inputPassword() { return $('input[data-test="password"]'); }
+    get btnLogin() { return $('[data-test="login-button"]'); }
 
-    get usernameErrorIcon() { return $('#user-name + .error_icon') }
-    get passwordErrorIcon() { return $('#password + .error_icon') }
-    get errorMessage() { return $('[data-test="error"]') }
+    get usernameErrorIcon() { return $('#user-name + .error_icon'); }
+    get passwordErrorIcon() { return $('#password + .error_icon'); }
+    get errorMessage() { return $('[data-test="error"]'); }
 
     /**
      * a method to encapsule automation code to interact with the page
@@ -27,15 +27,15 @@ class LoginPage extends Page {
     }
 
     async setUserName(name) {
-        await this.inputUsername.setValue(name)
+        await this.inputUsername.setValue(name);
     }
 
     async setPwd(pwd) {
-        await this.inputPassword.setValue(pwd)
+        await this.inputPassword.setValue(pwd);
     }
 
     async clickLogin() {
-        await this.btnLogin.click()
+        await this.btnLogin.click();
     }
 
     async expectBorderToBeRed(element) {
@@ -47,7 +47,7 @@ class LoginPage extends Page {
      * overwrite specific options to adapt it to page object
      */
     open() {
-        return super.open('');
+        return super.open('/');
     }
 }
 

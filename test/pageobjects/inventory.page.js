@@ -1,7 +1,7 @@
 import SidebarComponent from "./components/sidebar.component";
 import FooterComponent from "./components/footer.component";
 import Page from "./page.js";
-import { $, $$ } from '@wdio/globals'
+import { $, $$ } from '@wdio/globals';
 
 class InventoryPage extends Page {
 
@@ -11,16 +11,16 @@ class InventoryPage extends Page {
         this.footer = new FooterComponent();
     }
 
-    get title() { return $('span[data-test="title"]') }
-    get cartLink() { return $('a[data-test="shopping-cart-link"]') }
-    get cartBadge() { return $('span[data-test="shopping-cart-badge"]') }
-    get sortSelect() { return $('select[data-test="product-sort-container"]') }
+    get title() { return $('span[data-test="title"]'); }
+    get cartLink() { return $('a[data-test="shopping-cart-link"]'); }
+    get cartBadge() { return $('span[data-test="shopping-cart-badge"]'); }
+    get sortSelect() { return $('select[data-test="product-sort-container"]'); }
 
     get items() { return $$('[data-test="inventory-item"]'); }
 
 
     async openCart() {
-        await this.cartLink.click()
+        await this.cartLink.click();
     }
 
     async getItemsCount() {
@@ -42,9 +42,9 @@ class InventoryPage extends Page {
     async getPriceByName(name) {
         const items = await this.items;
         for (const item of items) {
-            const title = await item.$('[data-test="inventory-item-name"]').getText()
+            const title = await item.$('[data-test="inventory-item-name"]').getText();
             if (title.trim() === name) {
-                const priceText = await item.$('[data-test="inventory-item-price"]').getText()
+                const priceText = await item.$('[data-test="inventory-item-price"]').getText();
                 return parseFloat(priceText.replace(/[^0-9.]/g, ''));
             }
         }

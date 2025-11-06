@@ -9,9 +9,9 @@ describe('Footer', () => {
 
   beforeEach(async () => {
     await LoginPage.open();
-    await LoginPage.login(userName, password)
-    await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' })
-    await InventoryPage.footer.root.scrollIntoView()
+    await LoginPage.login(userName, password);
+    await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
+    await InventoryPage.footer.root.scrollIntoView();
   });
 
   it('[ID 7] Footer links', async () => {
@@ -22,16 +22,16 @@ describe('Footer', () => {
     ];
 
     for (const link of links) {
-      const mainHandle = await browser.getWindowHandle()
+      const mainHandle = await browser.getWindowHandle();
 
-      await link.action()
-      await browser.switchWindow(link.expectedUrl)
+      await link.action();
+      await browser.switchWindow(link.expectedUrl);
 
-      const url = await browser.getUrl()
-      expect(url).toContain(link.expectedUrl, { message: `Correct ${link.label} link should appear.` })
+      const url = await browser.getUrl();
+      expect(url).toContain(link.expectedUrl, { message: `Correct ${link.label} link should appear.` });
 
-      await browser.closeWindow()
-      await browser.switchToWindow(mainHandle)
+      await browser.closeWindow();
+      await browser.switchToWindow(mainHandle);
     }
   });
 });

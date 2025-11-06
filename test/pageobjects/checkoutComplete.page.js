@@ -3,14 +3,14 @@ import Page from './page.js';
 
 export class CheckoutCompletePage extends Page {
 
-    get title() { return $('span[data-test="title"]') }
-    get completeText() { return $('h2[data-test="complete-header"]') }
-    get backBtn() { return $('button[data-test="back-to-products"]') }
+    get title() { return $('span[data-test="title"]'); }
+    get completeText() { return $('h2[data-test="complete-header"]'); }
+    get backBtn() { return $('button[data-test="back-to-products"]'); }
 
 
     async clickBackHome() {
-        await this.backBtn.click()
+        await this.backBtn.click();
     }
 }
 
-export default new CheckoutCompletePage()
+export default new CheckoutCompletePage();

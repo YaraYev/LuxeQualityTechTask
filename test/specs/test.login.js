@@ -1,13 +1,13 @@
-import { expect } from '@wdio/globals'
-import LoginPage from '../pageobjects/login.page.js'
-import InventoryPage from '../pageobjects/inventory.page.js'
+import { expect } from '@wdio/globals';
+import LoginPage from '../pageobjects/login.page.js';
+import InventoryPage from '../pageobjects/inventory.page.js';
 import { faker } from '@faker-js/faker';
 
 describe('Login', () => {
   const userName = 'standard_user';
   const password = 'secret_sauce';
   const inventoryTitle = 'Products';
-  const invalidPwd = faker.internet.password({ length: 7 })
+  const invalidPwd = faker.internet.password({ length: 7 });
   const invalidUser = faker.internet.username();
   const errorText = 'Epic sadface: Username and password do not match any user in this service';
 
@@ -32,7 +32,7 @@ describe('Login', () => {
 
       await expect(InventoryPage.cartLink).toBeDisplayed({ message: 'Cart icon should be visible after login' });
 
-      const items = await InventoryPage.getItemsCount()
+      const items = await InventoryPage.getItemsCount();
       expect(items).toBeGreaterThan(0, 'Products should be visible on the Products page');
     });
 
@@ -78,7 +78,7 @@ describe('Login', () => {
   describe('Logout scenario', () => {
     beforeEach(async () => {
       await LoginPage.open();
-      await LoginPage.login(userName, password)
+      await LoginPage.login(userName, password);
       await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
     });
 

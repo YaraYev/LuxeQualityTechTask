@@ -1,6 +1,6 @@
-import { expect } from '@wdio/globals'
-import LoginPage from '../pageobjects/login.page.js'
-import InventoryPage from '../pageobjects/inventory.page.js'
+import { expect } from '@wdio/globals';
+import LoginPage from '../pageobjects/login.page.js';
+import InventoryPage from '../pageobjects/inventory.page.js';
 import CartPage from '../pageobjects/cart.page.js';
 
 describe('Products', () => {
@@ -17,15 +17,15 @@ describe('Products', () => {
 
     beforeEach(async () => {
         await LoginPage.open();
-        await LoginPage.login(userName, password)
-        await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' })
+        await LoginPage.login(userName, password);
+        await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to Products page' });
     });
 
     it('[ID 6] Sorting. Name (A → Z)', async () => {
         await InventoryPage.chooseSort(SORT_OPTIONS.NAME_ASC);
 
         const names = await InventoryPage.getProductNames();
-        const sortedNames = [...names].sort();
+        const sortedNames = names.toSorted();
 
         expect(names).toEqual(sortedNames, { message: 'Products should be sorted alphabetically (A → Z)' });
     });
@@ -34,7 +34,7 @@ describe('Products', () => {
         await InventoryPage.chooseSort(SORT_OPTIONS.NAME_DESC);
 
         const names = await InventoryPage.getProductNames();
-        const sortedNames = [...names].sort().reverse();
+        const sortedNames = names.toSorted().reverse();
 
         expect(names).toEqual(sortedNames, { message: 'Products should be sorted alphabetically (Z → A)' });
     });
@@ -43,7 +43,7 @@ describe('Products', () => {
         await InventoryPage.chooseSort(SORT_OPTIONS.PRICE_ASC);
 
         const prices = await InventoryPage.getProductPrices();
-        const sortedPrices = [...prices].sort((a, b) => a - b);
+        const sortedPrices = prices.toSorted((a, b) => a - b);
 
         expect(prices).toEqual(sortedPrices, { message: 'Products should be sorted by price from low to high' });
     });
@@ -52,7 +52,7 @@ describe('Products', () => {
         await InventoryPage.chooseSort(SORT_OPTIONS.PRICE_DESC);
 
         const prices = await InventoryPage.getProductPrices();
-        const sortedPrices = [...prices].sort((a, b) => b - a);
+        const sortedPrices = prices.toSorted((a, b) => b - a);
 
         expect(prices).toEqual(sortedPrices, { message: 'Products should be sorted by price from high to low' });
     });
