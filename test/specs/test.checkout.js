@@ -1,4 +1,4 @@
-import { expect } from '@wdio/globals'
+import { expect, $ } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.page.js'
 import InventoryPage from '../pageobjects/inventory.page.js'
 import CartPage from '../pageobjects/cart.page.js';
@@ -66,7 +66,7 @@ describe('Checkout', () => {
         await expect(CheckoutCompletePage.completeText).toBeDisplayed();
         await expect(CheckoutCompletePage.completeText).toHaveText('Thank you for your order!', { message: 'User should see confirmation message after successful checkout' })
 
-        await CheckoutCompletePage.ckickBackHome()
+        await CheckoutCompletePage.clickBackHome()
 
         await expect(InventoryPage.title).toHaveText(inventoryTitle, { message: 'User should be redirected to the Products page after clicking Back Home' });
 

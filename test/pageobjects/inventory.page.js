@@ -1,7 +1,7 @@
 import SidebarComponent from "./components/sidebar.component";
 import FooterComponent from "./components/footer.component";
-import Page from "./page";
-import { $ } from '@wdio/globals'
+import Page from "./page.js";
+import { $, $$ } from '@wdio/globals'
 
 class InventoryPage extends Page {
 
@@ -42,10 +42,10 @@ class InventoryPage extends Page {
     async getPriceByName(name) {
         const items = await this.items;
         for (const item of items) {
-            const title = await (await item.$('[data-test="inventory-item-name"]')).getText();
+            const title = await item.$('[data-test="inventory-item-name"]').getText()
             if (title.trim() === name) {
-                const priceText = await (await item.$('[data-test="inventory-item-price"]')).getText();
-                return parseFloat(priceText.replace(/[^0-9.]/g, '')); // 
+                const priceText = await item.$('[data-test="inventory-item-price"]').getText()
+                return parseFloat(priceText.replace(/[^0-9.]/g, ''));
             }
         }
         throw new Error(`Product "${name}" not found`);
@@ -57,23 +57,19 @@ class InventoryPage extends Page {
 
     async getProductNames() {
         const items = await this.items;
-        const names = [];
-        for (const item of items) {
-            const name = await item.$('[data-test="inventory-item-name"]').getText();
-            names.push(name);
-        }
-        return names;
+        return await items.map((item) =>
+            item.$('[data-test="inventory-item-name"]').getText()
+        );
     }
 
     async getProductPrices() {
         const items = await this.items;
-        const prices = [];
-        for (const item of items) {
-            const priceText = await item.$('[data-test="inventory-item-price"]').getText();
-            prices.push(parseFloat(priceText.replace('$', '')));
-        }
-        return prices;
+        const texts = await items.map((item) =>
+            item.$('[data-test="inventory-item-price"]').getText()
+        );
+        return texts.map((t) => parseFloat(t.replace('$', '')));
     }
+
 }
 
 export default new InventoryPage();

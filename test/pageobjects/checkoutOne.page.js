@@ -12,19 +12,19 @@ export class CheckoutOnePage extends Page {
 
 
     async setFirstName(name) {
-        this.inputFirstName.setValue(name)
+        await this.inputFirstName.setValue(name)
     }
 
     async setLastName(lastName) {
-        this.inputLastName.setValue(lastName)
+        await this.inputLastName.setValue(lastName)
     }
 
     async setZipCode(code) {
-        this.inputZipCode.setValue(code)
+        await this.inputZipCode.setValue(code)
     }
 
     async clickContinue() {
-        this.continueBtn.click()
+        await this.continueBtn.click()
     }
 
 }

@@ -27,15 +27,15 @@ class LoginPage extends Page {
     }
 
     async setUserName(name) {
-        this.inputUsername.setValue(name)
+        await this.inputUsername.setValue(name)
     }
 
     async setPwd(pwd) {
-        this.inputPassword.setValue(pwd)
+        await this.inputPassword.setValue(pwd)
     }
 
     async clickLogin() {
-        this.btnLogin.click()
+        await this.btnLogin.click()
     }
 
     async expectBorderToBeRed(element) {

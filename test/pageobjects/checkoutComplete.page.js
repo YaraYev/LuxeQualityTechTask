@@ -8,7 +8,7 @@ export class CheckoutCompletePage extends Page {
     get backBtn() { return $('button[data-test="back-to-products"]') }
 
 
-    async ckickBackHome() {
+    async clickBackHome() {
         await this.backBtn.click()
     }
 }
